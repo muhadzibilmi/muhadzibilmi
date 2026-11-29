@@ -101,7 +101,6 @@ dl{display:grid;grid-template-columns:90px 1fr;gap:6px 10px}dt{font-weight:800;c
 .pn:hover{translate:0 -8px;filter:drop-shadow(0 12px 20px var(--a))}
 .pn .in3{position:absolute;inset:3px;clip-path:var(--cp);background:var(--bg);display:grid;place-items:center;font-size:5rem;overflow:hidden}
 .pn .in3::after{content:"";position:absolute;inset:0;background:radial-gradient(var(--ln) 1.2px,transparent 1.5px) 0 0/6px 6px;opacity:.5}
-.pn .tx{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 22px;background:linear-gradient(transparent,#000e);color:#fff;font-size:.86rem;z-index:2}.pn b{display:block;font:400 1.05rem 'Dela Gothic One';color:#fff;margin-bottom:2px}
 /* ach */
 .achs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.ach{display:flex;gap:16px;align-items:center;cursor:pointer}
 .hx{flex:0 0 76px;height:84px;background:var(--g);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center;font-size:2.2rem}
@@ -168,7 +167,7 @@ footer{text-align:center;padding:40px 20px;color:var(--mu)}
 <div class="stats"><div class="gc r"><b data-n="1">0</b><span>Tokoh utama</span></div><div class="gc r"><b data-n="5">0</b><span>Hobi favorit</span></div><div class="gc r"><b data-n="100">0</b><span>% semangat</span></div><div class="gc r"><b data-n="999">0</b><span>Power level</span></div></div></section>
 
 <section id="hobi"><div class="hd r"><span class="no">02</span><small>Chapter 02</small><h2>Hobi</h2><p>Putar cincin dengan panah atau biarkan berputar sendiri</p></div><div class="rw r" id="rw"><button class="nv l" id="pv" aria-label="Sebelumnya"><span>‹</span></button><div class="rot" id="rot"></div><button class="nv n" id="nx" aria-label="Berikutnya"><span>›</span></button></div></section>
-<section id="galeri"><div class="hd r"><span class="no">03</span><small>Chapter 03</small><h2>Galeri</h2><p>Geser ke samping · ganti img.png dengan fotomu</p></div><div class="film r" id="gal"></div></section>
+<section id="galeri"><div class="hd r"><span class="no">03</span><small>Chapter 03</small><h2>Galeri</h2><p>Geser ke samping untuk melihat foto</p></div><div class="film r" id="gal"></div></section>
 <section id="achievement"><div class="hd r"><span class="no">04</span><small>Chapter 04</small><h2>Achievement</h2><p>Ketuk lencana untuk mengecek statusnya</p></div><div class="achs" id="achs"></div></section>
 
 <section id="goals"><div class="hd r"><span class="no">05</span><small>Chapter 05</small><h2>Cita-cita</h2><p>Episode selanjutnya</p></div>
@@ -181,16 +180,15 @@ footer{text-align:center;padding:40px 20px;color:var(--mu)}
 
 <script>
 var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
-var IM='<img src="img.png" alt="" onerror="this.style.display=\'none\'">';
 var HOB=[['♟','Catur','チェス','Hobi utamaku! Menyusun strategi, membaca langkah lawan, dan memberi skakmat.'],['📚','Baca Buku','読書','Menambah ilmu dan imajinasi lewat cerita dari berbagai dunia.'],['🏋️','Work Out','筋トレ','Latihan agar badan kuat, bugar, dan fokus.'],['😴','Tidur','睡眠','Recovery terbaik supaya otak tajam besok.'],['📱','Main HP','ゲーム','Hiburan di waktu santai bersama teman.']];
 var SK=[['Strategi',90],['Taktik',85],['Endgame',78],['Fokus',92],['Sabar',88]];
-var GAL=[['♟',,'ilmi.png'],['🏆',.','ilmi2.png'],['📚',','ilmi3.png'],['🏋️','Work Out','Badan kuat, pikiran lebih tajam.','ilmi.png'],['🤝','Bersama Teman','Lawan di papan, sahabat di luar papan.','ilmi2.png'],['🌸','Momen Santai','Istirahat dulu sebelum episode berikutnya.','ilmi3.png']];
+var GAL=['ilmi.png','ilmi2.png','ilmi3.png'];
 var ACH=[['🥇','Pecatur Aktif','Rutin berlatih dan bertanding',1],['🏅','Pemain Disiplin','Rutin latihan dan menjaga jadwal',1],['📖','Kutu Buku','Rajin membaca buku',1],['🏆','Juara Turnamen','Menang turnamen catur antar sekolah',0],['⭐','Rating Tinggi','Mencapai rating catur impian',0],['👑','Kapten Tim','Memimpin tim catur',0]];
 var FX=[['ドン!','Latihan keras, hasil tuntas!'],['ズバッ!','Langkah cerdas menembus pertahanan!'],['ゴゴゴ','Kekuatan tersembunyi bangkit!'],['バーン!','Jangan menyerah, episode belum tamat!'],['チェックメイト!','Skakmat! Kamu juara!']];
 $('#rot').innerHTML=HOB.map(function(h,i){return '<div class="it3 gc" style="--i:'+i+'"><div class="k">'+h[2]+'</div><div class="ico">'+h[0]+'</div><h3>'+h[1]+'</h3><p>'+h[3]+'</p></div>'}).join('');
 var ang=0,hv=false;function rot(d){ang+=d*72;$('#rot').style.transform='rotateY('+(-ang)+'deg)'}
 $('#pv').onclick=function(){rot(-1)};$('#nx').onclick=function(){rot(1)};$('#rw').onmouseenter=function(){hv=true};$('#rw').onmouseleave=function(){hv=false};setInterval(function(){if(!hv)rot(1)},3800);
-$('#gal').innerHTML=GAL.map(function(g){return '<div class="pn"><div class="in3">'+g[0]+'<img src="'+g[3]+'" alt="'+g[1]+'" onerror="this.style.display=\'none\'"></div><div class="tx"><b>'+g[1]+'</b>'+g[2]+'</div></div>'}).join('');
+$('#gal').innerHTML=GAL.map(function(g){return '<div class="pn"><div class="in3"><img src="'+g+'" alt="" onerror="this.style.display=\'none\'"></div></div>'}).join('');
 $('#achs').innerHTML=ACH.map(function(a){return '<div class="gc ach r tilt'+(a[3]?'':' lock')+'"><div class="hx">'+(a[3]?a[0]:'🔒')+'</div><div><h3>'+a[1]+'</h3><p>'+a[2]+'</p><small>'+(a[3]?'解除 · TERBUKA':'未解除 · TERKUNCI')+'</small></div></div>'}).join('');
 
 var tt='ドン! ♞ ゴゴゴ ♛ シュッ! ♜ バーン! ♟ ズバッ! ♝ チェックメイト! ';var tl=tt.trim().split(' ').map(function(w){return '<b class="w jp">'+w+'</b>'}).join(' ');$('#tk').innerHTML='<span>'+tl+' '+tl+'</span><span>'+tl+' '+tl+'</span>';
